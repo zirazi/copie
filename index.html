@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Copier des mots comme un champion</title>
+    <style>
+      body {
+        font-family: "Comic Sans MS", "Comic Neue", sans-serif;
+        background-color: #f0f8ff;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+      }
+      h1 {
+        color: #000;
+        margin-top: 20px;
+      }
+      /* ----------------- PARAMETRES ----------------- */
+      #parameters {
+        display: block;
+      }
+      .level-btn,
+      .time-btn,
+      #start-btn {
+        margin: 20px;
+        padding: 25px 50px;
+        border: none;
+        border-radius: 15px;
+        font-size: 32px;
+        cursor: pointer;
+        color: black;
+        font-weight: normal;
+      }
+      #level-facile {
+        background-color: #7ad8ff;
+      }
+      #level-moyen {
+        background-color: #67c8f1;
+      }
+      #level-difficile {
+        background-color: #42bff4;
+      }
+      #level-expert {
+        background-color: #29aee6;
+      }
+
+      .time-btn {
+        background-color: #fff176;
+      }
+      #start-btn {
+        background-color: #90ee90;
+        font-weight: bold;
+      }
+
+      /* ----------------- ACTIVITE ----------------- */
+      #activity {
+        display: none;
+      }
+      #word-display {
+        font-size: 72px;
+        margin: 50px;
+        min-height: 100px;
+      }
+      #input-word {
+        font-size: 48px;
+        padding: 15px;
+        width: 60%;
+        text-align: center;
+      }
+      #check-btn {
+        font-size: 36px;
+        padding: 10px 20px;
+        margin-left: 20px;
+        cursor: pointer;
+      }
+      #finished-btn {
+        font-size: 32px;
+        padding: 15px 30px;
+        margin-top: 20px;
+        background-color: #32cd32;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+      }
+      #timer {
+        font-size: 36px;
+        margin: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+      }
+      #timer img {
+        display: none;
+      }
+      #result {
+        font-size: 32px;
+        margin-top: 30px;
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="parameters">
+      <h1>Copier des mots comme un champion</h1>
+
+      <div>
+        <h2>Niveau :</h2>
+        <button class="level-btn" id="level-facile">Facile</button>
+        <button class="level-btn" id="level-moyen">Moyen</button>
+        <button class="level-btn" id="level-difficile">Difficile</button>
+        <button class="level-btn" id="level-expert">Expert</button>
+      </div>
+
+      <div>
+        <h2>Durée de l'activité :</h2>
+        <div id="timer">
+          <button class="time-btn" data-minutes="1">1 minute</button>
+          <button class="time-btn" data-minutes="3">3 minutes</button>
+          <button class="time-btn" data-minutes="5">5 minutes</button>
+          <button class="time-btn" data-minutes="10">10 minutes</button>
+        </div>
+      </div>
+
+      <button id="start-btn">Commencer l'activité</button>
+    </div>
+
+    <!-- ----------------- ACTIVITE ----------------- -->
+    <div id="activity">
+      <div id="timer"></div>
+      <div id="word-display"></div>
+      <input type="text" id="input-word" placeholder="Écris le mot ici" />
+      <button id="check-btn">✔</button>
+      <br />
+      <button id="finished-btn">J'ai terminé</button>
+      <div id="result"></div>
+    </div>
+
+    <script>
+      const words = {
+        facile: [
+          "chat",
+          "sac",
+          "nez",
+          "lit",
+          "mer",
+          "sol",
+          "riz",
+          "sel",
+          "jus",
+          "ami",
+          "roi",
+          "clé",
+          "bol",
+          "nid",
+          "lune",
+          "robe",
+          "pain",
+          "main",
+          "lion",
+          "bois",
+          "ciel",
+          "jour",
+          "noix",
+          "plat",
+          "pont",
+          "dent",
+          "cage",
+          "vélo",
+          "pied",
+          "lait",
+          "pomme",
+          "avion",
+          "lapin",
+          "bateau",
+          "école",
+          "plume",
+          "glace",
+          "arbre",
+          "fleur",
+          "maison",
+          "poule",
+          "nuage",
+          "savon",
+          "chaise",
+          "tapis",
+          "bébé",
+          "livre",
+          "clown",
+          "balle",
+          "dessin",
+        ],
+
+        moyen: [
+          "bras",
+          "dent",
+          "coin",
+          "robe",
+          "lune",
+          "vent",
+          "bois",
+          "jour",
+          "pain",
+          "plat",
+          "nain",
+          "pied",
+          "cage",
+          "lion",
+          "noix",
+          "ciel",
+          "seau",
+          "bave",
+          "faire",
+          "lait",
+          "pomme",
+          "ballon",
+          "lapin",
+          "bateau",
+          "plume",
+          "glace",
+          "arbre",
+          "fleur",
+          "maison",
+          "poule",
+          "nuage",
+          "savon",
+          "chaise",
+          "tapis",
+          "bébé",
+          "livre",
+          "clown",
+          "école",
+          "avion",
+          "dessin",
+          "camion",
+          "jardin",
+          "orange",
+          "bonnet",
+          "fromage",
+          "joue",
+          "joie",
+          "jeune",
+          "jaune",
+          "rouge",
+          "vert",
+          "bleu",
+          "gris",
+          "noir",
+          "mauve",
+          "chat",
+          "café",
+          "fille",
+        ],
+
+        difficile: [
+          "pomme",
+          "ballon",
+          "lapin",
+          "bateau",
+          "plume",
+          "glace",
+          "arbre",
+          "fleur",
+          "maison",
+          "poule",
+          "nuage",
+          "savon",
+          "chaise",
+          "tapis",
+          "bébé",
+          "livre",
+          "clown",
+          "école",
+          "avion",
+          "dessin",
+          "camion",
+          "jardin",
+          "orange",
+          "bonnet",
+          "robinet",
+          "cahier",
+          "triste",
+          "heureux",
+          "joyeux",
+          "colère",
+          "animal",
+          "bonhomme",
+          "chausson",
+          "plumier",
+          "journée",
+          "panier",
+          "marmite",
+          "noisette",
+          "papillon",
+          "peinture",
+          "poisson",
+          "poupée",
+          "rectangle",
+          "triangle",
+          "voiture",
+          "costume",
+          "grenier",
+          "oreille",
+          "tambour",
+          "piano",
+          "salive",
+          "orteil",
+          "serveur",
+          "girafe",
+          "guitare",
+          "violon",
+          "fromage",
+        ],
+
+        expert: [
+          "robinet",
+          "cahier",
+          "triste",
+          "libellule",
+          "hippopotame",
+          "heureux",
+          "joyeux",
+          "colère",
+          "camion",
+          "jardiner",
+          "orangeade",
+          "bonnet",
+          "oiseau",
+          "monsieur",
+          "école",
+          "maison",
+          "sorcière",
+          "glace",
+          "arbre",
+          "fleur",
+          "chaise",
+          "dessin",
+          "enseignant",
+          "enfant",
+          "chausson",
+          "marmite",
+          "papillon",
+          "peinture",
+          "poisson",
+          "poupée",
+          "voiture",
+          "costume",
+          "fromage",
+          "grenier",
+          "oreille",
+          "tambour",
+          "triangle",
+          "crocodile",
+          "coloriage",
+          "rectangle",
+          "oreiller",
+          "tambourin",
+          "chaussure",
+          "émotion",
+          "regarder",
+          "observer",
+          "losange",
+          "évaluation",
+          "correction",
+          "ramoneur",
+          "chauffeur",
+          "coiffeur",
+          "épouvantail",
+          "grenouille",
+          "tristesse",
+          "télévision",
+          "photographe",
+        ],
+      };
+
+      let selectedLevel = null;
+      let selectedTime = null;
+      let currentWord = "";
+      let timerInterval = null;
+      let wordTimeout = null;
+      let wordsTyped = 0;
+      let errors = 0;
+      let startTime = null;
+      let wordListTemp = []; // Liste temporaire pour éviter les répétitions
+
+      document.querySelectorAll(".level-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedLevel = btn.textContent.toLowerCase();
+          document
+            .querySelectorAll(".level-btn")
+            .forEach((b) => (b.style.border = "none"));
+          btn.style.border = "4px solid black";
+        });
+      });
+
+      document.querySelectorAll(".time-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedTime = parseInt(btn.dataset.minutes);
+          document
+            .querySelectorAll(".time-btn")
+            .forEach((b) => (b.style.border = "none"));
+          btn.style.border = "4px solid black";
+        });
+      });
+
+      document.getElementById("start-btn").addEventListener("click", () => {
+        if (!selectedLevel || !selectedTime) return;
+
+        document.getElementById("parameters").style.display = "none";
+        document.getElementById("activity").style.display = "block";
+
+        wordsTyped = 0;
+        errors = 0;
+        startTime = Date.now();
+        document.getElementById("result").textContent = "";
+
+        // Crée une copie temporaire de la liste pour éviter les répétitions
+        wordListTemp = [...words[selectedLevel]];
+
+        nextWord();
+        startTimer(selectedTime * 60);
+      });
+
+      function nextWord() {
+        if (!wordListTemp.length) {
+          // Tous les mots ont été utilisés, fin de l'activité
+          finishActivity();
+          return;
+        }
+
+        const index = Math.floor(Math.random() * wordListTemp.length);
+        currentWord = wordListTemp[index];
+
+        // Supprime le mot choisi pour ne pas le répéter
+        wordListTemp.splice(index, 1);
+
+        const display = document.getElementById("word-display");
+        display.textContent = currentWord;
+        const input = document.getElementById("input-word");
+        input.value = "";
+        input.focus();
+
+        clearTimeout(wordTimeout);
+        wordTimeout = setTimeout(() => {
+          display.textContent = "";
+        }, 5000);
+      }
+
+      document.getElementById("input-word").addEventListener("input", () => {
+        document.getElementById("word-display").textContent = "";
+      });
+
+      document
+        .getElementById("check-btn")
+        .addEventListener("click", validateWord);
+      document.getElementById("input-word").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") validateWord();
+      });
+
+      function validateWord() {
+        const input = document.getElementById("input-word").value.trim();
+        if (input.toLowerCase() === currentWord.toLowerCase()) {
+          wordsTyped++;
+        } else {
+          errors++;
+        }
+        nextWord();
+      }
+
+      document
+        .getElementById("finished-btn")
+        .addEventListener("click", finishActivity);
+
+      function finishActivity() {
+        clearInterval(timerInterval);
+        clearTimeout(wordTimeout);
+        const elapsed = Math.floor((Date.now() - startTime) / 1000);
+        document.getElementById("result").innerHTML = `
+        Niveau : ${
+          selectedLevel.charAt(0).toUpperCase() + selectedLevel.slice(1)
+        } <br>
+        Mots écrits correctement : ${wordsTyped} <br>
+        Erreurs : ${errors} <br>
+        Temps écoulé : ${Math.floor(elapsed / 60)} min ${elapsed % 60} sec
+    `;
+        document.getElementById("word-display").textContent = "";
+        document.getElementById("input-word").value = "";
+      }
+
+      function startTimer(duration) {
+        let time = duration;
+        const timerDiv = document.getElementById("timer");
+        timerDiv.innerHTML = `<span></span>`;
+        const span = timerDiv.querySelector("span");
+
+        timerInterval = setInterval(() => {
+          const minutes = Math.floor(time / 60);
+          const seconds = time % 60;
+          span.textContent = `${minutes}:${seconds
+            .toString()
+            .padStart(2, "0")}`;
+          if (time <= 0) {
+            finishActivity();
+            clearInterval(timerInterval);
+          }
+          time--;
+        }, 1000);
+      }
+    </script>
+  </body>
+</html>
